@@ -718,17 +718,18 @@
     const fText = document.getElementById('feasibilityText');
     const fIcon = document.getElementById('feasibilityIcon');
 
+    const escapeHtml = (str) => String(str).replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;').replace(/'/g, '&#039;');
     if (monthlyRequired <= appState.savingsCapacity) {
       fTitle.innerText = "Goal Achievable! 🟢";
       fTitle.style.color = "var(--success)";
       fIcon.innerText = "✅";
-      fText.innerHTML = `Your AI-calculated savings bucket easily covers this. You'll have a surplus of <strong>₹${Math.round(appState.savingsCapacity - monthlyRequired).toLocaleString()}</strong> each month.`;
+      fText.innerHTML = `Your AI-calculated savings bucket easily covers this. You'll have a surplus of <strong>₹${escapeHtml(Math.round(appState.savingsCapacity - monthlyRequired).toLocaleString())}</strong> each month.`;
     } else {
       fTitle.innerText = "Budget Deficit 🔴";
       fTitle.style.color = "var(--danger)";
       fIcon.innerText = "⚠️";
       const deficit = monthlyRequired - appState.savingsCapacity;
-      fText.innerHTML = `You are falling short by <strong>₹${Math.round(deficit).toLocaleString()}/month</strong>. The AI recommends either cutting back your travel/misc spending by this amount, or extending your timeline to <strong>${Math.ceil(amount / appState.savingsCapacity)} months</strong>.`;
+      fText.innerHTML = `You are falling short by <strong>₹${escapeHtml(Math.round(deficit).toLocaleString())}/month</strong>. The AI recommends either cutting back your travel/misc spending by this amount, or extending your timeline to <strong>${escapeHtml(Math.ceil(amount / appState.savingsCapacity))} months</strong>.`;
     }
 
     const resCard = document.getElementById('goalResult');
